@@ -4,6 +4,10 @@ import Register from "./features/auth/pages/Register";
 
 export const router = createBrowserRouter([
     {
+        path: '/',
+        element: <></>
+    },
+    {
         path: '/login',
         element: <Login/>
     },
