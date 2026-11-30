@@ -21,7 +21,7 @@ const Login = () => {
               id="email"
               name="email"
               placeholder="Enter Your Email Address"
-              className="w-full px-4 py-3 rounded-lg border border-[#86819e] bg-[#41394f] text-[#fbfafb] placeholder-[#fbfafb] transition focus:outline-none focus:bg-[#41394f] focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full px-4 py-3 rounded-lg border border-[#86819e] bg-[#41394f] text-[#fbfafb] placeholder-[#fbfafb] transition focus:outline-none focus:bg-[#41394f] focus:border-indigo-500"
             />
           </div>
 
@@ -37,7 +37,7 @@ const Login = () => {
               id="password"
               name="password"
               placeholder="Enter Your Password"
-              className="w-full px-4 py-3 rounded-lg border border-[#86819e] bg-[#41394f] text-[#fbfafb] placeholder-[#fbfafb] transition focus:outline-none focus:bg-[#41394f] focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              className="w-full px-4 py-3 rounded-lg border border-[#86819e] bg-[#41394f] text-[#fbfafb] placeholder-[#fbfafb] transition focus:outline-none focus:bg-[#41394f] focus:border-indigo-500"
             />
           </div>
 
