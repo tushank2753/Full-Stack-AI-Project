@@ -1,6 +1,11 @@
 import React from "react";
+import { useNavigate, Link } from "react-router";
 
 const Login = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+  };
+
   return (
     <main className="min-h-screen flex justify-center items-center px-4">
       <div className="form-container w-full max-w-md bg-[#261f32] p-8 sm:p-10 rounded-lg">
@@ -8,7 +13,7 @@ const Login = () => {
           Login Page
         </h1>
 
-        <form className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="input-group flex flex-col gap-3">
             <label
               htmlFor="email"
@@ -43,11 +48,21 @@ const Login = () => {
 
           <button
             type="submit"
-            className="button primary-button w-full py-3 my-3 px-6 rounded-lg bg-[#594ba0] text-white font-semibold shadow-md transition hover:bg-[#7661db] focus:outline-none focus:ring-4 focus:ring-indigo-300 active:scale-[0.98]"
+            className="button primary-button w-full py-3 my-3 px-6 rounded-lg bg-[#594ba0] text-white font-semibold shadow-md transition hover:bg-[#7661db] focus:outline-none active:scale-[0.98] cursor-pointer"
           >
             Login
           </button>
         </form>
+
+        <p className="login-text text-[#fbfafb] text-sm">
+          Don't have an account?{" "}
+          <Link
+            to={"/register"}
+            className="text-[#a99bbf] hover:text-[#c4b5d8]"
+          >
+            Rergister
+          </Link>
+        </p>
       </div>
     </main>
   );
