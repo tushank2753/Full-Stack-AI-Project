@@ -1,10 +1,5 @@
 import React from "react";
-<p className="login-text text-[#fbfafb] text-sm">
-  Already have an account?{" "}
-  <Link to={"/login"} className="text-[#a99bbf] hover:text-[#c4b5d8]">
-    Login
-  </Link>{" "}
-</p>;
+import { useNavigate, Link } from "react-router";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -75,10 +70,7 @@ const Register = () => {
         </form>
 
         <p className="login-text text-[#fbfafb] text-sm">
-          Already have an account?{" "}
-          <Link to={"/login"} className="text-[#a99bbf] hover:text-[#c4b5d8]">
-            Login
-          </Link>{" "}
+          Already have an account? <Link to={"/login"} className="text-[#a99bbf] hover:text-[#c4b5d8]" >Login</Link>{" "}
         </p>
       </div>
     </main>
