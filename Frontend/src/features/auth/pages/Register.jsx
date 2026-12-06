@@ -1,12 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate, Link } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
+  const { loading, handelRegister } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await handelRegister({ username, email, password });
+    navigate("/");
   };
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading.....</h1>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen flex justify-center items-center px-4">
@@ -24,6 +40,9 @@ const Register = () => {
               Username
             </label>
             <input
+              onChange={(e) => {
+                setUsername(e.target.value);
+              }}
               type="text"
               id="username"
               name="username"
@@ -37,6 +56,9 @@ const Register = () => {
               Email
             </label>
             <input
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
               type="email"
               id="email"
               name="email"
@@ -53,6 +75,9 @@ const Register = () => {
               Password
             </label>
             <input
+              onChange={(e) => {
+                setPassword(e.target.value);
+              }}
               type="password"
               id="password"
               name="password"
@@ -70,7 +95,10 @@ const Register = () => {
         </form>
 
         <p className="login-text text-[#fbfafb] text-sm">
-          Already have an account? <Link to={"/login"} className="text-[#a99bbf] hover:text-[#c4b5d8]" >Login</Link>{" "}
+          Already have an account?{" "}
+          <Link to={"/login"} className="text-[#a99bbf] hover:text-[#c4b5d8]">
+            Login
+          </Link>{" "}
         </p>
       </div>
     </main>

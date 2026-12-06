@@ -1,10 +1,27 @@
-import React from "react";
-import { useNavigate, Link } from "react-router";
+import React, { useState } from "react";
+import { useNavigate, Link, Navigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
-  const handleSubmit = (e) => {
+  const { loading, handelLogin } = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await handelLogin({ email, password });
+    navigate("/");
   };
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading.....</h1>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen flex justify-center items-center px-4">
@@ -22,6 +39,9 @@ const Login = () => {
               Email
             </label>
             <input
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
               type="email"
               id="email"
               name="email"
@@ -38,6 +58,9 @@ const Login = () => {
               Password
             </label>
             <input
+              onChange={(e) => {
+                setPassword(e.target.value);
+              }}
               type="password"
               id="password"
               name="password"
