@@ -49,9 +49,9 @@ const skillGapSchema = new mongoose.Schema({
     _id: false
 })
 
-const preprationPlanSchema = new mongoose.Schema({
+const preparationPlanSchema = new mongoose.Schema({
     day: {
-        type: String,
+        type: Number,
         require: [true, "Day is required"]
     },
     focus: {
@@ -64,8 +64,8 @@ const preprationPlanSchema = new mongoose.Schema({
     }]
 })
 
-const interviewReportSchema = new mongoose.Schema({
-    jonDescription: {
+const interviewReportMongooseSchema = new mongoose.Schema({
+    jobDescription: {
         type: String,
         require: true
     },
@@ -83,10 +83,10 @@ const interviewReportSchema = new mongoose.Schema({
     technicalQuestions: [technicalQuestionSchema],
     behaviourQuestion: [behaviourQuestionSchema],
     skillGap: [skillGapSchema],
-    preprationPlan: [preprationPlanSchema]
+    preparationPlan: [preparationPlanSchema]
 },{
     timestamps: true
 })
 
-const interviewReportModel = mongoose.model("interviewReport", interviewReportSchema)
-module.exports = interviewReportModel;
+const interviewReportMongooseModel = mongoose.model("interviewReport", interviewReportMongooseSchema);
+module.exports = interviewReportMongooseModel;
