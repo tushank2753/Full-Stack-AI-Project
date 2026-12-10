@@ -37,8 +37,6 @@ const interviewReportZodSchema = z.object({
 
 async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
 
-    const jsonSchema = z.toJSONSchema(interviewReportZodSchema);
-
 
     const prompt = `Generate an interview report for a candidate with the folllowing details:
     Resume: ${resume}
@@ -61,7 +59,7 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseJsonSchema: jsonSchema
+            responseJsonSchema: z.toJSONSchema(interviewReportZodSchema)
         }
     });
 
