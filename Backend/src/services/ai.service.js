@@ -67,7 +67,7 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
     const report = JSON.parse(response.text);
     const validatedReport = interviewReportZodSchema.parse(report);
 
-    console.log(JSON.stringify(validatedReport, null, 2));
+    return validatedReport;
 }
 
 

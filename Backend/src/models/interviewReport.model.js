@@ -83,7 +83,11 @@ const interviewReportMongooseSchema = new mongoose.Schema({
     technicalQuestions: [technicalQuestionSchema],
     behaviourQuestion: [behaviourQuestionSchema],
     skillGap: [skillGapSchema],
-    preparationPlan: [preparationPlanSchema]
+    preparationPlan: [preparationPlanSchema],
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }
 },{
     timestamps: true
 })
