@@ -1,13 +1,40 @@
-import React from "react";
+import React, { useState, useRef } from "react";
+import { useInterview } from "../hooks/useInterview";
+import { useNavigate } from "react-router";
 
 const Home = () => {
+  const { loading, generateReport, reports } = useInterview();
+  const [jobDescription, setjobDescription] = useState("");
+  const [selfDescription, setselfDescription] = useState("");
+  const resumeInputRef = useRef();
+
+  const navigate = useNavigate();
+
+  const handleGenerateReport = async () => {
+    const resumeFile = resumeInputRef.current.files[0];
+    const data = await generateReport({
+      jobDescription,
+      selfDescription,
+      resumeFile,
+    });
+    navigate(`/interview/${data._id}`);
+  };
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading your data..</h1>
+      </main>
+    );
+  }
+
   return (
     <main className="home min-h-screen bg-[#1a1722] px-4 py-10 text-[#fbfafb] sm:px-6">
       {/* Heading */}
       <div className="mx-auto mb-8 max-w-4xl text-center">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           Create Your Custom{" "}
-          <span className="bg-gradient-to-r from-[#a99bbf] to-[#7661db] bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-[#a99bbf] to-[#7661db] bg-clip-text text-transparent">
             Interview Plan
           </span>
         </h1>
@@ -38,6 +65,9 @@ const Home = () => {
 
           <div className="relative flex-1">
             <textarea
+              onChange={(e) => {
+                setjobDescription(e.target.value);
+              }}
               name="jobDescription"
               id="jobDescription"
               maxLength={5000}
@@ -82,16 +112,17 @@ const Home = () => {
               </span>
 
               <span className="mt-1 text-[10px] text-[#a99bbf]">
-                PDF or DOCX (Max 5MB)
+                PDF or DOCX (Max 3MB)
               </span>
             </label>
 
             <input
+              ref={resumeInputRef}
+              hidden
               type="file"
               name="resume"
               id="resume"
               accept=".pdf,.docx"
-              className="hidden"
             />
           </div>
 
@@ -112,6 +143,9 @@ const Home = () => {
             </label>
 
             <textarea
+              onChange={(e) => {
+                setselfDescription(e.target.value);
+              }}
               name="selfDescription"
               id="selfDescription"
               placeholder="Briefly describe your experience, key skills, and years of experience..."
@@ -139,10 +173,45 @@ const Home = () => {
             AI-Powered Strategy Generation • Approx 30s
           </p>
 
-          <button className="generate-btn flex w-full items-center justify-center gap-2 rounded-lg bg-[#594ba0] px-7 py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#7661db] active:scale-[0.98] sm:w-auto">
+          <button
+            onClick={handleGenerateReport}
+            className="generate-btn flex w-full items-center justify-center gap-2 rounded-lg bg-[#594ba0] px-7 py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#7661db] active:scale-[0.98] sm:w-auto"
+          >
             ✦ Generate My Interview Strategy
           </button>
         </div>
+
+        {/* Recent Reports List */}
+        
+        {reports.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-2xl font-semibold text-white mb-4">
+              My Recent Interview Plans
+            </h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {reports.map((report) => (
+                <li
+                  key={report._id}
+                  onClick={() => navigate(`/interview/${report._id}`)}
+                  className="cursor-pointer rounded-xl border border-[#625d73]/40 bg-[#625d73]/10 p-4 hover:bg-[#625d73]/20 transition-all"
+                >
+                  <h3 className="text-lg font-semibold text-white">
+                    {report.title || "Untitled Position"}
+                  </h3>
+                  <p className="text-sm text-gray-400 mt-2">
+                    Generated on{" "}
+                    {new Date(report.createdAt).toLocaleDateString()}
+                  </p>
+                  <p
+                    className={`mt-3 text-sm font-semibold ${report.matchScore >= 80 ? "text-green-400" : report.matchScore >= 60 ? "text-yellow-400" : "text-red-400"}`}
+                  >
+                    Match Score: {report.matchScore}%
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );

@@ -30,7 +30,8 @@ const interviewReportZodSchema = z.object({
         day: z.number().describe("The day number in the preparation plan, starting from 1"),
         focus: z.string().describe("The main focus of this day in the preparation plan, e.g. data structures, system design, mock interviews "),
         task: z.array(z.string()).describe("List of tasks to be done on this day to follo the preparation plan, e.g. read a specific book ")
-    })).describe("A day-wise preparation plam for the candidate to follow in order to prepare for the interb=view effectively")
+    })).describe("A day-wise preparation plam for the candidate to follow in order to prepare for the interb=view effectively"),
+    title: z.string().describe("The title of the job for which the interview report is generated"),
 })
 
 

@@ -69,7 +69,6 @@ const QuestionCard = ({ item, index }) => {
 
   return (
     <div className="bg-[#41394f] border border-[#86819e]/40 rounded-xl overflow-hidden transition-colors duration-200 hover:border-[#a99bbf]">
-
       <div
         onClick={() => setOpen((o) => !o)}
         className="flex items-start gap-3 p-4 cursor-pointer select-none"
@@ -104,7 +103,6 @@ const QuestionCard = ({ item, index }) => {
 
       {open && (
         <div className="flex flex-col gap-4 px-4 pb-4 pt-3 border-t border-[#86819e]/40">
-
           <div className="flex flex-col gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#a99bbf] bg-[#594ba0]/20 border border-[#a99bbf]/30 rounded w-fit px-2 py-1">
               Intention
@@ -124,7 +122,6 @@ const QuestionCard = ({ item, index }) => {
               {item.answer}
             </p>
           </div>
-
         </div>
       )}
     </div>
@@ -135,24 +132,18 @@ const QuestionCard = ({ item, index }) => {
 
 const RoadMapDay = ({ day }) => (
   <div className="relative flex flex-col gap-3 py-3 pl-8">
-
     {/* Timeline Dot */}
     <span className="absolute-left-[7px] top-5 w-3.5 h-3.5 rounded-full bg-[#261f32] border-2 border-[#7661db]" />
 
     <div className="flex items-center gap-3 flex-wrap">
-
       <span className="text-xs font-bold text-[#a99bbf] bg-[#594ba0]/30 border border-[#a99bbf]/30 px-2.5 py-1 rounded-full">
         Day {day.day}
       </span>
 
-      <h3 className="m-0 text-sm font-semibold text-[#fbfafb]">
-        {day.focus}
-      </h3>
-
+      <h3 className="m-0 text-sm font-semibold text-[#fbfafb]">{day.focus}</h3>
     </div>
 
     <ul className="list-none m-0 p-0 flex flex-col gap-2">
-
       {day.tasks.map((task, i) => (
         <li
           key={i}
@@ -162,7 +153,6 @@ const RoadMapDay = ({ day }) => (
           {task}
         </li>
       ))}
-
     </ul>
   </div>
 );
@@ -171,14 +161,7 @@ const RoadMapDay = ({ day }) => (
 
 const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
-
-  const {
-    report,
-    getReportById,
-    loading,
-    getResumePdf,
-  } = useInterview();
-
+  const { report, getReportById, loading, getResumePdf } = useInterview();
   const { interviewId } = useParams();
 
   useEffect(() => {
@@ -206,15 +189,11 @@ const Interview = () => {
 
   return (
     <div className="w-full min-h-screen bg-[#1a1722] text-[#fbfafb] p-3 sm:p-6 font-sans">
-
-      <div className="flex flex-col lg:flex-row w-full max-w-[1280px] min-h-[calc(100vh-3rem)] mx-auto bg-[#261f32] border border-[#86819e]/40 rounded-2xl overflow-hidden">
-
+      <div className="flex flex-col lg:flex-row w-full max-w-7xl min-h-[calc(100vh-3rem)] mx-auto bg-[#261f32] border border-[#86819e]/40 rounded-2xl overflow-hidden">
         {/* ── Left Navigation ── */}
 
-        <nav className="w-full lg:w-[220px] shrink-0 p-4 sm:p-6 flex flex-col justify-between gap-5 lg:gap-4">
-
+        <nav className="w-full lg:w-55 shrink-0 p-4 sm:p-6 flex flex-col justify-between gap-5 lg:gap-4">
           <div className="flex flex-col gap-3">
-
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#a99bbf] px-3 mb-1">
               Sections
             </p>
@@ -229,14 +208,11 @@ const Interview = () => {
                     : "text-[#a99bbf]/75 border border-transparent hover:bg-[#41394f] hover:text-[#fbfafb]"
                 }`}
               >
-                <span className="flex items-center shrink-0">
-                  {item.icon}
-                </span>
+                <span className="flex items-center shrink-0">{item.icon}</span>
 
                 {item.label}
               </button>
             ))}
-
           </div>
 
           <button
@@ -252,10 +228,8 @@ const Interview = () => {
             >
               <path d="M10.6144 17.7956 11.492 15.7854C12.2731 13.9966 13.6789 12.5726 15.4325 11.7942L17.8482 10.7219C18.6162 10.381 18.6162 9.26368 17.8482 8.92277L15.5079 7.88394C13.7092 7.08552 12.2782 5.60881 11.5105 3.75894L10.6215 1.61673C10.2916.821765 9.19319.821767 8.8633 1.61673L7.97427 3.75892C7.20657 5.60881 5.77553 7.08552 3.97685 7.88394L1.63658 8.92277C.868537 9.26368.868536 10.381 1.63658 10.7219L4.0523 11.7942C5.80589 12.5726 7.21171 13.9966 7.99275 15.7854L8.8704 17.7956C9.20776 18.5682 10.277 18.5682 10.6144 17.7956ZM19.4014 22.6899 19.6482 22.1242C20.0882 21.1156 20.8807 20.3125 21.8695 19.8732L22.6299 19.5353C23.0412 19.3526 23.0412 18.7549 22.6299 18.5722L21.9121 18.2532C20.8978 17.8026 20.0911 16.9698 19.6586 15.9269L19.4052 15.3156C19.2285 14.8896 18.6395 14.8896 18.4628 15.3156L18.2094 15.9269C17.777 16.9698 16.9703 17.8026 15.956 18.2532L15.2381 18.5722C14.8269 18.7549 14.8269 19.3526 15.2381 19.5353L15.9985 19.8732C16.9874 20.3125 17.7798 21.1156 18.2198 22.1242L18.4667 22.6899C18.6473 23.104 19.2207 23.104 19.4014 22.6899Z" />
             </svg>
-
             Download Resume
           </button>
-
         </nav>
 
         {/* ── Divider ── */}
@@ -265,14 +239,11 @@ const Interview = () => {
         {/* ── Center Content ── */}
 
         <main className="flex-1 min-w-0 p-4 sm:p-7 lg:p-8 overflow-y-auto lg:max-h-[calc(100vh-3rem)]">
-
           {/* Technical Questions */}
 
           {activeNav === "technical" && (
             <section className="min-h-full">
-
               <div className="flex items-center gap-3 flex-wrap justify-between border-b border-[#86819e]/30 pb-4 mb-6">
-
                 <h2 className="text-lg font-bold text-[#fbfafb]">
                   Technical Questions
                 </h2>
@@ -280,21 +251,13 @@ const Interview = () => {
                 <span className="text-xs text-[#a99bbf] bg-[#41394f] border border-[#86819e]/40 px-3 py-1.5 rounded-full">
                   {report.technicalQuestions.length} questions
                 </span>
-
               </div>
 
               <div className="flex flex-col gap-3">
-
                 {report.technicalQuestions.map((q, i) => (
-                  <QuestionCard
-                    key={i}
-                    item={q}
-                    index={i}
-                  />
+                  <QuestionCard key={i} item={q} index={i} />
                 ))}
-
               </div>
-
             </section>
           )}
 
@@ -302,9 +265,7 @@ const Interview = () => {
 
           {activeNav === "behavioral" && (
             <section className="min-h-full">
-
               <div className="flex items-center gap-3 flex-wrap justify-between border-b border-[#86819e]/30 pb-4 mb-6">
-
                 <h2 className="text-lg font-bold text-[#fbfafb]">
                   Behavioral Questions
                 </h2>
@@ -312,21 +273,13 @@ const Interview = () => {
                 <span className="text-xs text-[#a99bbf] bg-[#41394f] border border-[#86819e]/40 px-3 py-1.5 rounded-full">
                   {report.behavioralQuestions.length} questions
                 </span>
-
               </div>
 
               <div className="flex flex-col gap-3">
-
                 {report.behavioralQuestions.map((q, i) => (
-                  <QuestionCard
-                    key={i}
-                    item={q}
-                    index={i}
-                  />
+                  <QuestionCard key={i} item={q} index={i} />
                 ))}
-
               </div>
-
             </section>
           )}
 
@@ -334,9 +287,7 @@ const Interview = () => {
 
           {activeNav === "roadmap" && (
             <section className="min-h-full">
-
               <div className="flex items-center gap-3 flex-wrap justify-between border-b border-[#86819e]/30 pb-4 mb-6">
-
                 <h2 className="text-lg font-bold text-[#fbfafb]">
                   Preparation Road Map
                 </h2>
@@ -344,23 +295,15 @@ const Interview = () => {
                 <span className="text-xs text-[#a99bbf] bg-[#41394f] border border-[#86819e]/40 px-3 py-1.5 rounded-full">
                   {report.preparationPlan.length}-day plan
                 </span>
-
               </div>
 
               <div className="ml-2 border-l-2 border-[#594ba0] flex flex-col">
-
                 {report.preparationPlan.map((day) => (
-                  <RoadMapDay
-                    key={day.day}
-                    day={day}
-                  />
+                  <RoadMapDay key={day.day} day={day} />
                 ))}
-
               </div>
-
             </section>
           )}
-
         </main>
 
         {/* ── Divider ── */}
@@ -369,34 +312,27 @@ const Interview = () => {
 
         {/* ── Right Sidebar ── */}
 
-        <aside className="w-full lg:w-[240px] shrink-0 p-5 sm:p-7 flex flex-col gap-6 border-t border-[#86819e]/30 lg:border-t-0">
-
+        <aside className="w-full lg:w-60 shrink-0 p-5 sm:p-7 flex flex-col gap-6 border-t border-[#86819e]/30 lg:border-t-0">
           {/* Match Score */}
 
           <div className="flex flex-col items-center gap-3">
-
             <p className="w-full text-xs font-semibold uppercase tracking-widest text-[#a99bbf]">
               Match Score
             </p>
 
             <div
-              className={`w-[100px] h-[100px] rounded-full flex flex-col items-center justify-center border-[4px] ${scoreColor}`}
+              className={`w-25 h-25 rounded-full flex flex-col items-center justify-center border-4 ${scoreColor}`}
             >
-
               <span className="text-3xl font-extrabold text-[#fbfafb] leading-none">
                 {report.matchScore}
               </span>
 
-              <span className="text-xs text-[#a99bbf] mt-1">
-                %
-              </span>
-
+              <span className="text-xs text-[#a99bbf] mt-1">%</span>
             </div>
 
             <p className="m-0 text-xs text-green-400 text-center">
               Strong match for this role
             </p>
-
           </div>
 
           <div className="w-full h-px bg-[#86819e]/30" />
@@ -404,13 +340,11 @@ const Interview = () => {
           {/* Skill Gaps */}
 
           <div className="flex flex-col gap-4">
-
             <p className="m-0 text-xs font-semibold uppercase tracking-widest text-[#a99bbf]">
               Skill Gaps
             </p>
 
             <div className="flex flex-wrap gap-2">
-
               {report.skillGaps.map((gap, i) => (
                 <span
                   key={i}
@@ -425,15 +359,10 @@ const Interview = () => {
                   {gap.skill}
                 </span>
               ))}
-
             </div>
-
           </div>
-
         </aside>
-
       </div>
-
     </div>
   );
 };

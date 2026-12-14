@@ -1,14 +1,16 @@
-import { RouterProvider } from "react-router"
-import { router } from './app.routes'
-import { AuthProvider } from "./features/auth/services/auth.context"
+import { RouterProvider } from "react-router";
+import { router } from "./app.routes";
+import { AuthProvider } from "./features/auth/services/auth.context";
+import { InterviewProvider } from "./features/interview/Interview.context";
 
 function App() {
-
   return (
     <AuthProvider>
-      <RouterProvider router={router} />
+      <InterviewProvider>
+        <RouterProvider router={router} />
+      </InterviewProvider>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
+export default App;
