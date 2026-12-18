@@ -23,7 +23,7 @@ export const useInterview = () => {
         } catch (error) {
             console.log(error)
         } finally { setLoading(false) }
-        return response.interviewReport
+        return response?.interviewReport
     }
 
     const getReportById = async (interviewId) => {
@@ -37,7 +37,7 @@ export const useInterview = () => {
         } finally {
             setLoading(false)
         }
-        return response.interviewReport
+        return response?.interviewReport
     }
 
     const getReports = async () => {
@@ -45,14 +45,11 @@ export const useInterview = () => {
 
         try {
             const response = await getAllInterviewReports();
-            console.log("Interview reports response:", response);
 
-            const reportList = Array.isArray(response?.interviewReport)
-                ? response.interviewReport
-                : [];
-
+            const reportList = response?.interviewReports ?? [];
             setReports(reportList);
             return reportList;
+
         } catch (error) {
             console.error(error);
             setReports([]);

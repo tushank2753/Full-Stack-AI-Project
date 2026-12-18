@@ -133,7 +133,7 @@ const QuestionCard = ({ item, index }) => {
 const RoadMapDay = ({ day }) => (
   <div className="relative flex flex-col gap-3 py-3 pl-8">
     {/* Timeline Dot */}
-    <span className="absolute-left-[7px] top-5 w-3.5 h-3.5 rounded-full bg-[#261f32] border-2 border-[#7661db]" />
+    <span className="absolute -left-1.75 top-5 w-3.5 h-3.5 rounded-full bg-[#261f32] border-2 border-[#7661db]" />
 
     <div className="flex items-center gap-3 flex-wrap">
       <span className="text-xs font-bold text-[#a99bbf] bg-[#594ba0]/30 border border-[#a99bbf]/30 px-2.5 py-1 rounded-full">
@@ -144,7 +144,7 @@ const RoadMapDay = ({ day }) => (
     </div>
 
     <ul className="list-none m-0 p-0 flex flex-col gap-2">
-      {day.tasks.map((task, i) => (
+      {day.task.map((task, i) => (
         <li
           key={i}
           className="flex items-start gap-3 text-sm text-[#fbfafb]/75 leading-relaxed"
@@ -165,10 +165,11 @@ const Interview = () => {
   const { interviewId } = useParams();
 
   useEffect(() => {
-    if (interviewId) {
-      getReportById(interviewId);
+    if (interviewId){
+      getReportById(interviewId)
     }
-  }, [interviewId]);
+  }, [ interviewId ])
+  
 
   if (loading || !report) {
     return (
@@ -271,12 +272,12 @@ const Interview = () => {
                 </h2>
 
                 <span className="text-xs text-[#a99bbf] bg-[#41394f] border border-[#86819e]/40 px-3 py-1.5 rounded-full">
-                  {report.behavioralQuestions.length} questions
+                  {report.behaviourQuestion.length} questions
                 </span>
               </div>
 
               <div className="flex flex-col gap-3">
-                {report.behavioralQuestions.map((q, i) => (
+                {report.behaviourQuestion.map((q, i) => (
                   <QuestionCard key={i} item={q} index={i} />
                 ))}
               </div>
@@ -339,22 +340,14 @@ const Interview = () => {
 
           {/* Skill Gaps */}
 
-          <div className="flex flex-col gap-4">
-            <p className="m-0 text-xs font-semibold uppercase tracking-widest text-[#a99bbf]">
-              Skill Gaps
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {report.skillGaps.map((gap, i) => (
+          {/* Skill Gaps */}
+          <div className="skill-gaps">
+            <p className="skill-gaps__label">Skill Gaps</p>
+            <div className="skill-gaps__list">
+              {report.skillGap.map((gap, i) => (
                 <span
                   key={i}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-md border ${
-                    gap.severity === "high"
-                      ? "text-red-400 bg-red-500/10 border-red-400/30"
-                      : gap.severity === "medium"
-                        ? "text-orange-400 bg-orange-500/10 border-orange-400/30"
-                        : "text-green-400 bg-green-500/10 border-green-400/30"
-                  }`}
+                  className={`skill-tag skill-tag--${gap.severity}`}
                 >
                   {gap.skill}
                 </span>
