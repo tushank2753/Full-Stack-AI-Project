@@ -4,15 +4,15 @@ const mongoose = require("mongoose")
 const technicalQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
-        require: [true, "Question is required"]
+        required: [true, "Question is required"]
     },
     intention: {
         type: String,
-        require: [true, "Intention is requied"]
+        required: [true, "Intention is requied"]
     },
     answer: {
         type: String,
-        require: [true, "Answer is required"]
+        required: [true, "Answer is required"]
     }
 },{
     _id: false
@@ -21,15 +21,15 @@ const technicalQuestionSchema = new mongoose.Schema({
 const behaviourQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
-        require: [true, "Question is required"]
+        required: [true, "Question is required"]
     },
     intention: {
         type: String,
-        require: [true, "Intention is requied"]
+        required: [true, "Intention is requied"]
     },
     answer: {
         type: String,
-        require: [true, "Answer is required"]
+        required: [true, "Answer is required"]
     }
 },{
     _id: false
@@ -38,12 +38,12 @@ const behaviourQuestionSchema = new mongoose.Schema({
 const skillGapSchema = new mongoose.Schema({
     skill: {
         type: String,
-        require: [true, "Skill is required"]
+        required: [true, "Skill is required"]
     },
     severity: {
         type: String,
         enum: ["low", "medium", "high"],
-        require: [true, "Serverity is required"]
+        required: [true, "Serverity is required"]
     }
 },{
     _id: false
@@ -52,22 +52,22 @@ const skillGapSchema = new mongoose.Schema({
 const preparationPlanSchema = new mongoose.Schema({
     day: {
         type: Number,
-        require: [true, "Day is required"]
+        required: [true, "Day is required"]
     },
     focus: {
         type: String,
-        require: [true, "Focus is required"]
+        required: [true, "Focus is required"]
     },
     task: [{
         type: String,
-        require: [true, "Task is required"]
+        required: [true, "Task is required"]
     }]
 })
 
 const interviewReportMongooseSchema = new mongoose.Schema({
     jobDescription: {
         type: String,
-        require: true
+        required: true
     },
     resume: {
         type: String
