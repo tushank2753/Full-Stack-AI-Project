@@ -9,7 +9,7 @@ const api = axios.create({
 /**
  * @description Service to generate interview report based on user self description, resume and job description
  */
-export const generateInterviewReport = async ({jobDescription, selfDescription, resumeFile}) => {
+export const generateInterviewReport = async ({ jobDescription, selfDescription, resumeFile }) => {
     const formData = new FormData()
     formData.append("jobDescription", jobDescription)
     formData.append("selfDescription", selfDescription)
@@ -36,5 +36,15 @@ export const getinterviewReportById = async (interviewId) => {
  */
 export const getAllInterviewReports = async () => {
     const response = await api.get("/api/interview/")
+    return response.data
+}
+
+/**
+ * @description Service to get interview report by interviewId.
+ */
+export const generateResumePdf = async ({ interviewReportId }) => {
+    const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`, null, {
+        responseType: "blob"
+    })
     return response.data
 }
